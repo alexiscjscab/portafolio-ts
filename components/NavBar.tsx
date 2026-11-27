@@ -44,7 +44,7 @@ export function NavBar() {
           onClick={closeMenu}
         >
           <span className="brand-mark">ab</span>
-          <span className="brand-name">alexis<span>.dev</span></span>
+          <span className="brand-name">alexisbeas<span>.dev</span></span>
         </a>
 
         <button
