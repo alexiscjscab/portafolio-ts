@@ -85,6 +85,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  verification: {
+    google: "TysjHOiPLZyA93rZqf3kpA6z9Okahp36949uMXtqsPU",
+  },
   icons: {
     icon: "/icon.svg",
   },
