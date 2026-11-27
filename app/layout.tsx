@@ -2,33 +2,88 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { IntroLoader } from "@/components/IntroLoader";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { profile } from "@/data/profile";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const description =
-  "Portfolio profesional de Alexis Beas, Software Developer en Córdoba, Argentina. Experiencia en desarrollo frontend, proyectos empresariales y arquitectura de software.";
+  "Portfolio de Alexis Beas, desarrollador de software en Córdoba, Argentina. Experiencia en React, TypeScript, .NET, Node.js y soluciones empresariales.";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: siteUrl.toString(),
+  jobTitle: profile.role,
+  description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Córdoba",
+    addressCountry: "AR",
+  },
+  sameAs: [profile.linkedInUrl, profile.githubUrl],
+  knowsAbout: [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "NestJS",
+    ".NET",
+    "ASP.NET Core",
+    "Micro Frontends",
+    "Backend for Frontend",
+  ],
+};
 
 export const metadata: Metadata = {
   title: {
-    default: "Alexis Beas — Software Developer",
+    default: "Alexis Beas | Desarrollador de Software en Córdoba",
     template: "%s | Alexis Beas",
   },
   description,
-  applicationName: "Alexis Beas — Portfolio",
+  applicationName: "Portfolio de Alexis Beas",
+  metadataBase: siteUrl,
+  alternates: {
+    canonical: "/",
+  },
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  keywords: [
+    "Alexis Beas",
+    "desarrollador de software",
+    "Software Developer",
+    "Córdoba, Argentina",
+    "React",
+    "TypeScript",
+    ".NET",
+    "Node.js",
+    "NestJS",
+  ],
   openGraph: {
     type: "website",
     locale: "es_AR",
-    title: "Alexis Beas — Software Developer",
+    url: "/",
+    title: "Alexis Beas | Desarrollador de Software en Córdoba",
     description,
-    siteName: "Alexis Beas",
+    siteName: "Portfolio de Alexis Beas",
+    images: ["/opengraph-image"],
   },
   twitter: {
-    card: "summary",
-    title: "Alexis Beas — Software Developer",
+    card: "summary_large_image",
+    title: "Alexis Beas | Desarrollador de Software en Córdoba",
     description,
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   icons: {
     icon: "/icon.svg",
@@ -64,6 +119,12 @@ export default function RootLayout({
     <html lang="es" data-theme="cyber" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
       </head>
       <body>
         <ThemeProvider>
