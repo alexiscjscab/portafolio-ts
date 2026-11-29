@@ -60,9 +60,9 @@ export const copy = {
   },
   projects: {
     eyebrow: "Laboratorio personal",
-    title: "Lo próximo está en construcción.",
+    title: "Proyectos personales.",
     description:
-      "Estoy trabajando en nuevos proyectos personales. Cuando estén listos para compartir, vas a encontrarlos acá.",
+      "Herramientas y desarrollos propios, creados para resolver problemas reales y seguir aprendiendo.",
     emptyLabel: "Próximamente",
     emptyTitle: "Nuevas ideas, en proceso.",
     emptyDescription:
