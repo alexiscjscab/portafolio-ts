@@ -1383,24 +1383,40 @@ a:focus-visible {
 
 .project-card {
   overflow: hidden;
+  display: flex;
+  height: 100%;
+  min-height: 420px;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
 }
 
 .project-image {
+  position: relative;
+  flex: 0 0 210px;
   height: 210px;
   overflow: hidden;
   background: var(--surface-strong);
 }
 
 .project-image img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+.project-image-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
 .project-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 22px;
 }
 
@@ -1415,10 +1431,133 @@ a:focus-visible {
   font-size: 13px;
 }
 
+.project-demo-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.project-demo-link svg {
+  width: 14px;
+  height: 14px;
+}
+
 .project-highlights {
   padding-left: 18px;
   color: var(--text-soft);
   font-size: 12px;
+}
+
+.project-details {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.project-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.project-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-details summary::after {
+  content: "+";
+  font-size: 16px;
+}
+
+.project-details[open] summary::after {
+  content: "−";
+}
+
+.project-details-close,
+.project-details[open] .project-details-open {
+  display: none;
+}
+
+.project-details[open] .project-details-close {
+  display: inline;
+}
+
+.project-details-content {
+  padding-top: 18px;
+}
+
+.project-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 48%);
+  color: #fff;
+  cursor: pointer;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.project-carousel-arrow:focus-visible,
+.project-details summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.project-carousel-previous {
+  left: 12px;
+}
+
+.project-carousel-next {
+  right: 12px;
+}
+
+.project-carousel-position {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 58%);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.project-feature-groups {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.project-feature-group h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.project-feature-group ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-soft);
+  font-size: 12px;
+}
+
+.project-feature-group li + li {
+  margin-top: 5px;
 }
 
 .project-links {
@@ -1993,6 +2132,10 @@ a:focus-visible {
 @media (max-width: 560px) {
   .container {
     width: calc(100% - 36px);
+  }
+
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-section {
