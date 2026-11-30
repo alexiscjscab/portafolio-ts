@@ -40,6 +40,23 @@ export function ProjectCard({ project }: { project: Project }) {
             Demo <Icon name="arrow-up-right" />
           </a>
         ) : null}
+        {project.repositories ? (
+          <div
+            className="project-repository-links"
+            aria-label={`Repositorios de ${project.name}`}
+          >
+            {project.repositories.map((repository) => (
+              <a
+                href={repository.url}
+                key={repository.label}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {repository.label} <Icon name="arrow-up-right" />
+              </a>
+            ))}
+          </div>
+        ) : null}
         <p>{project.description}</p>
         <details className="project-details" name="project-details">
           <summary>

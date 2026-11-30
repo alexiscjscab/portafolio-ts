@@ -6,6 +6,7 @@ export interface Project {
   technologies: string[];
   highlights: string[];
   featureGroups?: { title: string; items: string[] }[];
+  repositories?: { label: string; url: string }[];
   githubUrl?: string;
   demoUrl?: string;
   detailsUrl?: string;
@@ -17,6 +18,16 @@ export const projects: Project[] = [
     description:
       "Herramienta web full-stack para convertir imágenes entre formatos y unir varias imágenes en un PDF, con un flujo simple y claro.",
     image: "/utilia-app.png",
+    repositories: [
+      {
+        label: "Backend",
+        url: "https://github.com/alexiscjscab/back-converter",
+      },
+      {
+        label: "Frontend",
+        url: "https://github.com/alexiscjscab/front-converter",
+      },
+    ],
     technologies: ["Next.js", "NestJS"],
     highlights: [
       "Convierte imágenes entre PNG, JPEG, WebP, TIFF, GIF estático y AVIF.",
@@ -27,6 +38,16 @@ export const projects: Project[] = [
   {
     name: "Sistema de turnos para peluquería",
     demoUrl: "https://turnos-peluqueria-front.vercel.app/",
+    repositories: [
+      {
+        label: "Backend",
+        url: "https://github.com/alexiscjscab/turnos-peluqueria-api",
+      },
+      {
+        label: "Frontend",
+        url: "https://github.com/alexiscjscab/turnos-peluqueria-front",
+      },
+    ],
     description:
       "Sistema que centraliza la consulta de servicios, la disponibilidad y la organización de la agenda de una peluquería. Permite reservar sin crear una cuenta y facilita al personal la gestión diaria del local.",
     images: [
@@ -52,6 +73,7 @@ export const projects: Project[] = [
       "Next.js",
       "React",
       "TypeScript",
+      "Docker",
       "Azure SQL",
       "Render",
     ],
@@ -81,7 +103,7 @@ export const projects: Project[] = [
       {
         title: "Implementación y despliegue",
         items: [
-          "API REST en ASP.NET Core .NET 10, organizada en capas API, Application e Infrastructure, con Entity Framework Core y SQL Server. Aplica las migraciones pendientes al iniciar y documenta los endpoints con Swagger.",
+          "API REST contenerizada con Docker, desarrollada en ASP.NET Core .NET 10 y organizada en capas API, Application e Infrastructure, con Entity Framework Core y SQL Server. Aplica las migraciones pendientes al iniciar y documenta los endpoints con Swagger.",
           "Frontend independiente en Next.js, React y TypeScript, que consume los endpoints documentados. La API está desplegada en Render y conectada a Azure SQL.",
           "El plan gratuito de Render puede suspender la API por inactividad; la primera petición podría demorar mientras el servicio vuelve a iniciar.",
         ],
