@@ -2,6 +2,7 @@ import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
 import { Icon } from "@/components/icons";
 import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectCardsCarousel } from "@/components/ProjectCardsCarousel";
 import { copy } from "@/data/content/es";
 import { projects } from "@/data/projects";
 
@@ -22,13 +23,13 @@ export function ProjectsSection() {
           />
         </Reveal>
         {projects.length > 0 ? (
-          <div className="projects-grid">
+          <ProjectCardsCarousel>
             {projects.map((project) => (
               <Reveal key={project.name}>
                 <ProjectCard project={project} />
               </Reveal>
             ))}
-          </div>
+          </ProjectCardsCarousel>
         ) : (
           <Reveal>
             <article className="projects-empty">

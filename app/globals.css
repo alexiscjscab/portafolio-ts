@@ -1376,9 +1376,47 @@ a:focus-visible {
 }
 
 .projects-grid {
-  display: grid;
+  display: flex;
   gap: 18px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow-x: auto;
+  padding: 2px 2px 14px;
+  scroll-padding-inline: 2px;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.projects-grid > .reveal {
+  flex: 0 0 calc((100% - 18px) / 2);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.projects-carousel-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.projects-carousel-controls button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.projects-carousel-controls button:focus-visible,
+.projects-grid:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .project-card {
@@ -2155,8 +2193,8 @@ a:focus-visible {
     width: calc(100% - 36px);
   }
 
-  .projects-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .projects-grid > .reveal {
+    flex-basis: min(88%, 420px);
   }
 
   .hero-section {
