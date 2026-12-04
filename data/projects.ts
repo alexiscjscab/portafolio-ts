@@ -1,5 +1,6 @@
 export interface Project {
   name: string;
+  tagline?: string;
   description: string;
   image?: string;
   images?: { src: string; alt: string }[];
@@ -15,8 +16,9 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: "ARKLONE MUSIC",
+    tagline: "Dos bibliotecas, una experiencia de escucha.",
     description:
-      "Reúne una biblioteca de audio local y contenido de Spotify en una misma interfaz, con motores de reproducción separados para cada fuente.",
+      "Una biblioteca local persistente y Spotify conviven en un reproductor responsive, con motores separados y opción de instalar la web como PWA.",
     demoUrl: "https://arklone-music.vercel.app/",
     repositories: [
       {
@@ -49,43 +51,42 @@ export const projects: Project[] = [
       "React Router",
       "Zustand",
       "styled-components",
-      "Lucide React",
-      "HTMLAudioElement",
-      "File API",
       "IndexedDB",
-      "Web Audio API",
+      "music-metadata",
       "Spotify Web API",
       "Spotify Web Playback SDK",
-      "music-metadata",
-      "Vitest",
-      "React Testing Library",
+      "OAuth 2.0 Authorization Code + PKCE",
+      "LRCLIB",
+      "vite-plugin-pwa / Workbox",
     ],
     highlights: [
-      "Versión 0.1.0: primera versión desplegada.",
-      "No es una aplicación oficial ni certificada por Spotify.",
+      "Separar la biblioteca local persistida en IndexedDB de la integración con Spotify, que depende de conexión, evita confundir almacenamiento local con sincronización en la nube.",
+      "Integrar Spotify Web API y Web Playback SDK implica distinguir la exploración del catálogo de la reproducción, que requiere Spotify Premium.",
+      "La PWA conserva en caché recursos estáticos de la interfaz; no habilita la reproducción de Spotify sin conexión.",
     ],
     featureGroups: [
       {
         title: "Audio local",
         items: [
-          "Importa y reproduce archivos de audio; lee metadatos y portadas cuando están disponibles.",
-          "Guarda archivos, metadatos y playlists locales en IndexedDB del navegador, sin subirlos a un servidor.",
-          "Incluye búsqueda y un visualizador con Web Audio API cuando el navegador lo permite.",
+          "Importa y reproduce archivos de audio locales, y lee sus metadatos y portadas.",
+          "Organiza la biblioteca con playlists, búsqueda, filtros y opciones de orden.",
+          "Conserva las canciones en IndexedDB del navegador/dispositivo que las importó: no se suben a un servidor ni se sincronizan entre dispositivos.",
         ],
       },
       {
         title: "Spotify",
         items: [
-          "Conecta mediante OAuth 2.0 Authorization Code + PKCE y permite buscar y explorar playlists, álbumes, artistas y canciones guardadas.",
-          "La reproducción usa Spotify Web Playback SDK, requiere Spotify Premium y puede depender del modo de acceso y de los usuarios habilitados en la aplicación de Spotify.",
+          "Usa OAuth 2.0 Authorization Code + PKCE para explorar y reproducir música, consultar la biblioteca y recorrer álbumes, artistas y playlists.",
+          "Permite reordenar o quitar canciones pendientes de la cola, sincronizar favoritos con Spotify y consultar letras sincronizadas cuando están disponibles.",
+          "La reproducción con Spotify Web Playback SDK requiere conexión a internet y Spotify Premium.",
         ],
       },
       {
-        title: "Arquitectura, alcance y pruebas",
+        title: "PWA y límites",
         items: [
-          "Los motores local y Spotify comparten una interfaz de reproducción, pero mantienen sus capacidades separadas; el coordinador pausa la fuente activa antes de iniciar la otra.",
-          "Es una aplicación sin backend: no ofrece cuentas propias, sincronización en la nube ni historial persistente. El visualizador de Spotify es una animación, no un análisis del audio transmitido.",
-          "La suite automatizada de Vitest es pequeña y cubre la pantalla de configuración; los flujos principales requieren validación manual.",
+          "Se puede instalar como aplicación web y abrir en una vista independiente; instala la versión web, no una aplicación nativa de React Native.",
+          "El service worker de Workbox almacena recursos estáticos de la interfaz, no respuestas ni datos de Spotify.",
+          "La integración y reproducción de Spotify necesitan conexión. Los controles anterior, siguiente, pausa y reproducción en el panel multimedia dependen del soporte del navegador y del sistema operativo.",
         ],
       },
     ],

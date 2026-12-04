@@ -1469,6 +1469,14 @@ a:focus-visible {
   font-size: 13px;
 }
 
+.project-card-content > .project-card-tagline {
+  margin: 4px 0 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .project-demo-link {
   display: inline-flex;
   width: fit-content;

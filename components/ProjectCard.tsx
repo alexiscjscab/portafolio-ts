@@ -30,6 +30,9 @@ export function ProjectCard({ project }: { project: Project }) {
       ) : null}
       <div className="project-card-content">
         <h3>{project.name}</h3>
+        {project.tagline ? (
+          <p className="project-card-tagline">{project.tagline}</p>
+        ) : null}
         {project.demoUrl ? (
           <a
             className="project-demo-link"
